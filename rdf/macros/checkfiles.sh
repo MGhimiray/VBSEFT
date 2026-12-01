@@ -30,7 +30,7 @@ if [[ ! -d "$outdir" ]]; then
 fi
 
 # Jobs we expect to exist (0..14)
-jobs_list=$(seq 0 14)
+jobs_list=$(seq 0 4)
 
 # Map of <yearTag> -> <samples>
 declare -A samples

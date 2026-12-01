@@ -2,7 +2,7 @@
 
 whichVBS="sswwAnalysis"
 
-for dir in 1000; do
+for dir in 1027; do
 
   for cutoff in 0000; do
 
@@ -10,15 +10,15 @@ for dir in 1000; do
 
       newsamples=$((samples + 1000))
 
-      for jobs in {0..14}; do
+      for jobs in {0..4}; do
 
 
         if [[ "$whichVBS" == "wzAnalysis" ]]; then
 
 
           mv \
-          /mnt/home/mghimiray/VBSStudies/Outputs_EFT/fakerrate/50GeV/${dir}/${cutoff}/histo/fillhisto_wzAnalysis/fillhisto_wzAnalysis${dir}_sample${samples}_year20260_job${jobs}.root \
-          /mnt/home/mghimiray/VBSStudies/Outputs_EFT/fakerrate/50GeV/${dir}/${cutoff}/histo/fillhisto_wzAnalysis/fillhisto_wzAnalysis${dir}_sample${newsamples}_year20250_job${jobs}.root
+          /mnt/home/mghimiray/VBSStudies/Outputs_EFT/fakerratewz/${dir}/${cutoff}/histo/fillhisto_wzAnalysis/fillhisto_wzAnalysis${dir}_sample${samples}_year20260_job${jobs}.root \
+          /mnt/home/mghimiray/VBSStudies/Outputs_EFT/fakerratewz/${dir}/${cutoff}/histo/fillhisto_wzAnalysis/fillhisto_wzAnalysis${dir}_sample${newsamples}_year20250_job${jobs}.root
 
 
         elif [[ "$whichVBS" == "sswwAnalysis" ]]; then

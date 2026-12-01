@@ -7,7 +7,7 @@ export theOption=$2
 
 source /mnt/home/mghimiray/VBSStudies/cmsstyle/cmsstyle/scripts/setup_cmstyle
  
-  for variable in 1008;do
+  for variable in 1008 1009;do
   theAna=wzAnalysis$variable
   for cutoff in 0000 1000 1200 1500 2000 3000;
   do

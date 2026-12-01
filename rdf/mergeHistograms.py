@@ -24,23 +24,24 @@ ROOT.gROOT.SetBatch(True)
 # ============================================================
 
 BASE_DIRECTORY = Path(
-    "/mnt/home/mghimiray/VBSStudies/Outputs_EFT/fakerratecheck"
+    "/mnt/home/mghimiray/VBSStudies/Outputs_EFT/fakerratewz"
 )
 
 DEFAULT_DIRS = [
 #    "1000",
-     "1000",
+     "1008",
+#     "1009",
 #     "1016",
 #     "1013",
 ]
 
 DEFAULT_CUTOFFS = [
-     "0000",
-#     "1000",
-#     "1200",
-#     "1500",
-#     "2000",
-#     "3000",
+#     "0000",
+     "1000",
+     "1200",
+     "1500",
+     "2000",
+     "3000",
 ]
 
 DEFAULT_YEARS = [

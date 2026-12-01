@@ -4,13 +4,15 @@
 theAna="fillhisto_"
 source /mnt/home/mghimiray/VBSStudies/cmsstyle/cmsstyle/scripts/setup_cmstyle
 dirs=(
-    1000
 #    1000
+#    1008
+    1027
 #    1013
 #    1014
 #    1016
 #    1022
 #    1023
+#    1010
 )
 
 cutoffs=(
@@ -24,13 +26,13 @@ cutoffs=(
 
 years=(
     2027
-#     2022
+    # 2022
     # 2023
     # 2024
     # 2025
 )
 
-base="/mnt/home/mghimiray/VBSStudies/Outputs_EFT/fakerrate/50GeV"
+base="/mnt/home/mghimiray/VBSStudies/Outputs_EFT/fakerrate/50GeV/"
 
 
 # ============================================================
@@ -40,8 +42,8 @@ base="/mnt/home/mghimiray/VBSStudies/Outputs_EFT/fakerrate/50GeV"
 for dir in "${dirs[@]}"
 do
     # Automatically becomes:
-    # 1010 -> sswwAnalysis1010
-    # 1016 -> sswwAnalysis1016
+    # 1010 -> wzAnalysis1010
+    # 1016 -> wzAnalysis1016
     theCondor="sswwAnalysis${dir}"
 
     for cutoff in "${cutoffs[@]}"

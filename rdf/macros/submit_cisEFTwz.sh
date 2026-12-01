@@ -53,7 +53,7 @@ fi
 
 mkdir -p log
 
-for cutoff in 0000; do
+for cutoff in 1000 1200 1500 2000 3000; do
 for year in "${!year_process_map[@]}"; do
     echo "Year: $year"
 

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-for dir in 1008 ; do
+for dir in 1009 ; do
   for cutoff in 1000 1200 1500 2000 3000 ; do
   mkdir -p /mnt/home/mghimiray/VBSStudies/Outputs_EFT/fakerratewz/${dir}/${cutoff}/histo/fillhisto_wzAnalysis/
   rm -f /mnt/home/mghimiray/VBSStudies/Outputs_EFT/fakerratewz/${dir}/${cutoff}/histo/fillhisto_wzAnalysis/fillhisto_wzAnalysis*.root

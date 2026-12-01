@@ -13,7 +13,7 @@ import numpy as np
 from array import array
 
 #makeDataCards = 4 # 1 (njets), 2-1006 (lepton flavor), 3-1002 (3D), 4-1001 (BDT 2D), 5-1003 (BDT 1D), 6-1004 (mjj), 7-1005 (mjj diff)
-#8, (MTvs mjj)
+#8, (MTvs mjj), 9(M01 vs mjj)
 genVBSSel = 1
 correctionString = "_correction"
 
@@ -745,10 +745,14 @@ def analysis(df,count,category,weight,year,PDType,isData,whichJob,nTheoryReplica
         histo[131][x] = dfwzbvbscat[x].Histo1D(("histo_{0}_{1}".format(131,x), "histo_{0}_{1}".format(131,x), 20,-1,3), "vbs_ptbalance","weight")
         histo[132][x] = dfwzvbscat[x].Histo1D(("histo_{0}_{1}".format(132,x), "histo_{0}_{1}".format(132,x), 20,0,2000), "invariant_mass","weight")
         histo[133][x] = dfwzbvbscat[x].Histo1D(("histo_{0}_{1}".format(133,x), "histo_{0}_{1}".format(133,x), 20,0,2000), "invariant_mass","weight")
-        histo[134][x] = dfwzvbscat[x].Histo1D(("histo_{0}_{1}".format(134,x), "histo_{0}_{1}".format(134,x), 20,0,2000), "MT","weight")
-        histo[135][x] = dfwzbvbscat[x].Histo1D(("histo_{0}_{1}".format(135,x), "histo_{0}_{1}".format(135,x), 20,0,2000), "MT","weight")
-    #    histo[134][x] = dfwzvbscat[x].Histo1D(("histo_{0}_{1}".format(134,x), "histo_{0}_{1}".format(134,x),5,np.array([0.,400.,750.,1050.,1350.,2000],dtype=np.float64)), "MT","weight")
-    #    histo[135][x] = dfwzbvbscat[x].Histo1D(("histo_{0}_{1}".format(135,x), "histo_{0}_{1}".format(135,x),5,np.array([0.,400.,750.,1050.,1350.,2000],dtype=np.float64)), "MT","weight")
+#        histo[134][x] = dfwzvbscat[x].Histo1D(("histo_{0}_{1}".format(134,x), "histo_{0}_{1}".format(134,x), 20,0,2000), "MT","weight")
+#        histo[135][x] = dfwzbvbscat[x].Histo1D(("histo_{0}_{1}".format(135,x), "histo_{0}_{1}".format(135,x), 20,0,2000), "MT","weight")
+#        histo[136][x] = dfwzvbscat[x].Histo1D(("histo_{0}_{1}".format(136,x), "histo_{0}_{1}".format(136,x), 20,0,2000), "M01","weight")
+#        histo[137][x] = dfwzbvbscat[x].Histo1D(("histo_{0}_{1}".format(137,x), "histo_{0}_{1}".format(137,x), 20,0,2000), "M01","weight")
+        histo[134][x] = dfwzvbscat[x].Histo1D(("histo_{0}_{1}".format(134,x), "histo_{0}_{1}".format(134,x),7,np.array([0.,250.,500.,750.,1000,1250,1500,2000],dtype=np.float64)), "MT","weight")
+        histo[135][x] = dfwzbvbscat[x].Histo1D(("histo_{0}_{1}".format(135,x), "histo_{0}_{1}".format(135,x),7,np.array([0.,250.,500.,750.,1000,1250,1500,2000],dtype=np.float64)), "MT","weight")
+        histo[136][x] = dfwzvbscat[x].Histo1D(("histo_{0}_{1}".format(136,x), "histo_{0}_{1}".format(136,x),5,np.array([0.,500.,1000.,1250.,1500.,2000],dtype=np.float64)), "M01","weight")
+        histo[137][x] = dfwzbvbscat[x].Histo1D(("histo_{0}_{1}".format(137,x), "histo_{0}_{1}".format(137,x),5,np.array([0.,500.,1000.,1250.,1500.,2000],dtype=np.float64)), "M01","weight")
 
         output_dir = "/mnt/home/mghimiray/VBSStudies/Outputs_EFT/fakerratewz/{0}/{1}/ntuple/".format(dirT2, cutOff)
         os.makedirs(output_dir, exist_ok=True)
@@ -984,7 +988,7 @@ def analysis(df,count,category,weight,year,PDType,isData,whichJob,nTheoryReplica
                 histoNonPrompt[4+startNonPrompt] = dfwzbcat[x].Histo1D(("histoNonPrompt_{0}".format(4+startNonPrompt), "histoNonPrompt_{0}".format(4+startNonPrompt), len(xBins)-1,xBins), "TriLepton_flavor","weightFakeAlte1")
                 histoNonPrompt[5+startNonPrompt] = dfwzbcat[x].Histo1D(("histoNonPrompt_{0}".format(5+startNonPrompt), "histoNonPrompt_{0}".format(5+startNonPrompt), len(xBins)-1,xBins), "TriLepton_flavor","weightFakeAlte2")
 
-        elif(makeDataCards == 3 or makeDataCards == 4 or makeDataCards == 5 or makeDataCards == 6 or makeDataCards == 8):
+        elif(makeDataCards == 3 or makeDataCards == 4 or makeDataCards == 5 or makeDataCards == 6 or makeDataCards == 8 or makeDataCards == 9):
             x1Bins = array('d', [0.0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0])
             x2Bins = array('d', [0.0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0])
             if(makeDataCards == 3): # 3D
@@ -1007,15 +1011,19 @@ def analysis(df,count,category,weight,year,PDType,isData,whichJob,nTheoryReplica
                 x2Bins = array('d', [500,700,900,1100,1300,1650,2000,2450,2900])
                 varSel1 = 20
                 varSel2 = 20
-            elif(makeDataCards == 8): # mjj vs MT
-                # WZ SR: 5 MT bins x 2 mjj bins = 10 
-                x1Bins = array('d', [
-                    -0.5, 0.5, 1.5, 2.5, 3.5,
-                     4.5, 5.5, 6.5, 7.5, 8.5, 9.5])
+            elif(makeDataCards == 8):  # WZ: mjj vs MT 14 bins
+                x1Bins = array('d', [-0.5, 0.5, 1.5, 2.5, 3.5, 4.5, 5.5,6.5, 7.5, 8.5, 9.5, 10.5, 11.5, 12.5, 13.5])
                 # WZ b-tag CR: 2 mjj bins
-                x2Bins = array('d', [-0.5, 0.5])
+                x2Bins = array('d', [-0.5, 0.5, 1.5])
                 varSel1 = 43
-                varSel2 = 44
+                varSel2 = 45
+            
+            elif(makeDataCards == 9):  # WZ: mjj vs M01 10 bins            
+                x1Bins = array('d', [ -0.5, 0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.5, 9.5])
+                # WZ b-tag CR: 2 mjj bins
+                x2Bins = array('d', [-0.5, 0.5, 1.5])
+                varSel1 = 44
+                varSel2 = 45
 
             dfwzvbscat             [x] = dfwzvbscat             [x].Define("finalVar", "compute_jet_lepton_final_var(vbs_mjj,vbs_detajj,vbs_dphijj,vbs_zepvv,bdt_vbfinc[0],mll{0},ngood_jets,M01{0},M1T{0},MT{0},vbs_rpt,{1})".format(altMass,varSel1))
             dfwzvbscatMuonMomUp    [x] = dfwzvbscatMuonMomUp    [x].Define("finalVar", "compute_jet_lepton_final_var(vbs_mjj,vbs_detajj,vbs_dphijj,vbs_zepvv,bdt_vbfinc[0],mllMuonMomUp,ngood_jets,M01{0},M1T{0},MT{0},vbs_rpt,{1})".format(altMass,varSel1))

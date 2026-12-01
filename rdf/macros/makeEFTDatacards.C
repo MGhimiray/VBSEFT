@@ -215,7 +215,7 @@ void printNegativeEFTBins(TH1D* histos[nPlotCategories],
                           const TString &label) {
   const int ids[3] = {gEFTSMIndex, cfg.intIndex, cfg.quadIndex};
 
-  for(int k = 0; k < 3; ++k) {
+  for(int k = 0; k < 3; k++) {
     TH1D *h = histos[ids[k]];
     if(!h) continue;
 
@@ -373,14 +373,6 @@ bool validateAACProcesses(TH1D* histos[nPlotCategories],
 // -----------------------------------------------------------------------------
 // AAC experimental-systematic protection
 // -----------------------------------------------------------------------------
-// If an EXPERIMENTAL AAC basis variation becomes non-positive while the NOMINAL
-// AAC basis bin is positive, replace that pathological variation by the
-// nominal value in that bin.
-//
-// This is the historical SSWW/EFT numerical safeguard. It is not a universal
-// AAC/Combine prescription. It means that this nuisance has zero effect in
-// that one pathological bin. Every occurrence is printed.
-//
 // The replacement is applied after SM/INT/QUAD have been converted into the
 // AAC basis, so pure interference is never clipped by this function.
 void replaceNonPositiveAACSystematicWithNominal(
@@ -494,19 +486,9 @@ void makeEFTDatacards(int whichAna = 0, int fidAna = 0, TString InputDir = "/mnt
   const TString analysisTag = isWZ ? "wz" : "ssww";
   const TString outputBase  = isWZ ? "fakerratewz" : "fakerrate";
 
-  if(isWZ && !(fidAna == 0 || fidAna == 1)) {
-    printf("ERROR: WZ accepts fidAna=0 (WZ SR) or fidAna=1 (WZb CR), got %d\n", fidAna);
-    return;
-  }
-
-  if(isSSWW && (fidAna < 0 || fidAna > 6)) {
-    printf("ERROR: unexpected SSWW fidAna=%d\n", fidAna);
-    return;
-  }
 
   const double c0 = nC0; // Wilson coefficient value used in the generated INT/QUAD samples.
   if(c0 == 0.0) {
-    
     return;
   }
 
@@ -523,8 +505,7 @@ void makeEFTDatacards(int whichAna = 0, int fidAna = 0, TString InputDir = "/mnt
          analysisTag.Data(), anaSel.Data(), fidAna, cfg.op.Data(), c0, gEFTSMIndex);
 
   
-  
-  
+    
 
   int theYear = 0;
   TString theTagYear = "NULL";
@@ -843,7 +824,6 @@ void makeEFTDatacards(int whichAna = 0, int fidAna = 0, TString InputDir = "/mnt
       printNegativeEFTBins(histo_Syst[j], cfg, Form("EXPERIMENTAL_%d", j));
 
       // Experimental AAC: non-positive varied bin with positive nominal
-      // -> nominal, exactly analogous to the final SSWW shape fallback.
       replaceNonPositiveAACSystematicWithNominal(
           histo_Syst[j], histo_Baseline, cfg, Form("experimental_%d", j));
     }
@@ -1114,7 +1094,7 @@ void makeEFTDatacards(int whichAna = 0, int fidAna = 0, TString InputDir = "/mnt
   }
   // End Fix a feature affecting first bin
 
-  TString outdir = Form("/mnt/home/mghimiray/VBSStudies/Outputs_EFT/%s/%d/%04d/datacards",
+  TString outdir = Form("/mnt/home/mghimiray/VBSStudies/Outputs_EFT/%s/50GeV/%d/%04d/datacards",
                         outputBase.Data(), variable, cutoff);
   std::filesystem::create_directories(outdir.Data());
   TString c0Tag = TString::Format("%.6g", c0);

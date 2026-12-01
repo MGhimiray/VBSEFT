@@ -19,11 +19,11 @@ if __name__ == "__main__":
     # Configuration
     # ============================================================
 
-    path = "fillhisto_sswwAnalysis1013"
+    path = "fillhisto_wzAnalysis1000"
     year = 2027
 
     output = (
-        "/mnt/home/mghimiray/VBSStudies/Outputs_EFT/fakerrate/1013/0000/merge2/"
+        "/mnt/home/mghimiray/VBSStudies/Outputs_EFT/fakerratewz/1000/0000/merge2/"
     )
 
     showUnc = 1
