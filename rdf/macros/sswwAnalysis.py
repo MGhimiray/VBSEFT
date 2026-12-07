@@ -731,13 +731,14 @@ def analysis(df,count,category,weight,year,PDType,isData,whichJob,nTheoryReplica
         histo[114][x] = dfwwvbscat[x].Histo1D(("histo_{0}_{1}".format(114,x),"histo_{0}_{1}".format(114,x),9,np.array([0.,500.,750.,1000.,1100.,1200.,1300.,1400.,1500.,3000.],dtype=np.float64)), "M1T","weight")
 
         histo[115][x] = dfwwvbscat[x].Histo1D(("histo_{0}_{1}".format(115,x), "histo_{0}_{1}".format(115,x),20,4.5,8.0), "logMT","weight")
-        histo[116][x] = dfwwvbscat[x].Histo1D(("histo_{0}_{1}".format(116,x), "histo_{0}_{1}".format(116,x),20,4.5,8.0), "logM01","weight")
+        histo[116][x] = dfwwvbscat[x].Histo1D(("histo_{0}_{1}".format(116,x), "histo_{0}_{1}".format(116,x),9,np.array([0.,5.0,5.2,5.4,5.7,5.9,6.0,6.2,6.4,8.0],dtype=np.float64)), "logM01","weight")
         histo[117][x] = dfwwvbscat[x].Histo1D(("histo_{0}_{1}".format(117,x), "histo_{0}_{1}".format(117,x),20,4.5,8.0), "logM1T","weight")
 
-#        histo[118][x] = dfwwvbscat[x].Histo1D(("histo_{0}_{1}".format(118,x), "histo_{0}_{1}".format(118,x),20, -3., 3), "vbs_rpt","weight")
-        histo[118][x] = dfwwvbscat[x].Histo1D(("histo_{0}_{1}".format(118,x),"histo_{0}_{1}".format(118,x),19,array('d',[-3.,-2.2,-2.0,-1.8,-1.6,-1.4,-1.2,-1.0,-0.8,-0.6,-0.4,-0.2,0.,0.2,0.4,0.6,0.8,1.0,2.2,3.])), "vbs_rpt","weight")
 
-        histo[119][x] = dfwwbvbscat[x].Histo1D(("histo_{0}_{1}".format(119,x), "histo_{0}_{1}".format(119,x),5,np.array([0.,350.,650.,850.,1050.,2000],dtype=np.float64)), "MT","weight")
+
+#        histo[118][x] = dfwwvbscat[x].Histo1D(("histo_{0}_{1}".format(118,x), "histo_{0}_{1}".format(118,x),20, -3., 3), "vbs_rpt","weight")
+        histo[118][x] = dfwwvbscat[x].Histo1D(("histo_{0}_{1}".format(118,x),"histo_{0}_{1}".format(118,x),14,np.array([-2.0,-1.8,-1.6,-1.4,-1.2,-1.0,-0.8,-0.6,-0.4,-0.2,0.,0.2,0.4,0.6,3.],dtype=np.float64)), "vbs_rpt","weight")
+        histo[119][x] = dfwwbvbscat[x].Histo1D(("histo_{0}_{1}".format(119,x),"histo_{0}_{1}".format(119,x),5,np.array([0.,350.,650.,850.,1050.,2000],dtype=np.float64)), "MT","weight")
 
 #        histo[120][x] = dfwwbvbscat[x].Histo1D(("histo_{0}_{1}".format(120,x), "histo_{0}_{1}".format(120,x),20,0,1500), "M01","weight")
         histo[120][x] = dfwwbvbscat[x].Histo1D(("histo_{0}_{1}".format(120,x),"histo_{0}_{1}".format(120,x),9,np.array([0.,500.,750.,1000.,1100.,1200.,1300.,1400.,1500.,3000.],dtype=np.float64)), "M01","weight")
@@ -746,15 +747,39 @@ def analysis(df,count,category,weight,year,PDType,isData,whichJob,nTheoryReplica
         histo[121][x] = dfwwbvbscat[x].Histo1D(("histo_{0}_{1}".format(121,x),"histo_{0}_{1}".format(121,x),9,np.array([0.,500.,750.,1000.,1100.,1200.,1300.,1400.,1500.,3000.],dtype=np.float64)), "M1T","weight")
 
         histo[122][x] = dfwwbvbscat[x].Histo1D(("histo_{0}_{1}".format(122,x), "histo_{0}_{1}".format(122,x),20,4.5,8.0), "logMT","weight")
-        histo[123][x] = dfwwbvbscat[x].Histo1D(("histo_{0}_{1}".format(123,x), "histo_{0}_{1}".format(123,x),20,4.5,8.0), "logM01","weight")
+        histo[123][x] = dfwwbvbscat[x].Histo1D(("histo_{0}_{1}".format(123,x), "histo_{0}_{1}".format(123,x),9,np.array([0.,5.0,5.2,5.4,5.7,5.9,6.0,6.2,6.4,8.0],dtype=np.float64)), "logM01","weight")
         histo[124][x] = dfwwbvbscat[x].Histo1D(("histo_{0}_{1}".format(124,x), "histo_{0}_{1}".format(124,x),20,4.5,8.0), "logM1T","weight")
 
 #        histo[125][x] = dfwwbvbscat[x].Histo1D(("histo_{0}_{1}".format(125,x), "histo_{0}_{1}".format(125,x),20, -3., 3), "vbs_rpt","weight")
-        histo[125][x] = dfwwbvbscat[x].Histo1D(("histo_{0}_{1}".format(125,x),"histo_{0}_{1}".format(125,x),19,array('d',[-3.,-2.2,-2.0,-1.8,-1.6,-1.4,-1.2,-1.0,-0.8,-0.6,-0.4,-0.2,0.,0.2,0.4,0.6,0.8,1.0,2.2,3.])), "vbs_rpt","weight")
+        histo[125][x] = dfwwbvbscat[x].Histo1D(("histo_{0}_{1}".format(125,x),"histo_{0}_{1}".format(125,x),17,np.array([-2.0,-1.8,-1.6,-1.4,-1.2,-1.0,-0.8,-0.6,-0.4,-0.2,0.,0.2,0.4,0.6,0.8,1.0,2.2,3.],dtype=np.float64)), "vbs_rpt","weight")
 
         histo[126][x] = dfwwvbscat[x] .Histo1D(("histo_{0}_{1}".format(126,x), "histo_{0}_{1}".format(126,x),20, 0, 2000), "invariant_mass","weight")
         histo[127][x] = dfwwvbscat[x].Histo2D(("histo_{0}_{1}".format(127,x), "histo_{0}_{1}".format(127,x), 20, -3., 3., 20, 0., 1500.), "vbs_rpt", "M01", "weight")
 
+# Check for Full fits
+#         #
+        df2d = dfwwvbscat[x]
+
+        df2d = df2d.Define("m01_bin_34", "logM01 < 5.0 ? 0 : logM01 < 5.2 ? 1 : logM01 < 5.4 ? 2 : logM01 < 5.7 ? 3 : logM01 < 5.9 ? 4 : 5")
+        df2d = df2d.Define("mjj_bin_34", "mjj < 800 ? 0 : mjj < 1200 ? 1 : mjj < 1800 ? 2 : 3")
+        df2d = df2d.Define("Rpt_bin_34", "vbs_rpt < -1.2 ? 0 : vbs_rpt < -0.5 ? 1 : 2")
+        df2d = df2d.Define("detajj_bin_34", "detajj < 3.9 ? 0 : detajj < 5.5 ? 1 : 2")
+        df2d = df2d.Define("mt_bin_34", "MT < 350 ? 0 : MT < 650 ? 1 : MT < 850 ? 2 : MT < 1050 ? 3 : 4")
+        
+        histo[128][x] = df2d.Histo2D((f"histo_128_{x}", ";log(M_{01}) bin index;m_{jj} bin index", 4, -0.5, 3.5, 6, -0.5, 5.5), "mjj_bin_34", "m01_bin_34", "weight")
+        histo[129][x] = df2d.Histo2D((f"histo_129_{x}", ";log(M_{01}) bin index;vbs_rpt bin index", 6, -0.5, 5.5, 3, -0.5, 2.5), "m01_bin_34", "Rpt_bin_34", "weight")
+        histo[130][x] = df2d.Histo2D((f"histo_130_{x}", ";log(M_{01}) bin index;#Delta#eta_{jj} bin index", 6, -0.5, 5.5, 3, -0.5, 2.5), "m01_bin_34", "detajj_bin_34", "weight")
+
+        # Coarse binning for histograms 131–133
+        df2d = df2d.Define("m01_bin_coarse", "logM01 < 5.6? 0 : 1 ")
+        df2d = df2d.Define("mt_bin_coarse", "MT < 500 ? 0 : MT < 750 ? 1 : 2")
+        df2d = df2d.Define("rpt_bin_coarse", "vbs_rpt < -0.6 ? 0 : 1")
+        df2d = df2d.Define("mjj_bin_coarse", "0")
+        
+        histo[131][x] = df2d.Histo2D((f"histo_131_{x}", ";log(M_{01}) bin index;m_{jj} bin index",  1, -0.5, 0.5, 2, -0.5, 1.5), "mjj_bin_coarse", "m01_bin_coarse",  "weight")
+        histo[132][x] = df2d.Histo2D((f"histo_132_{x}", ";M_{T} bin index;m_{jj} bin index",  1, -0.5, 0.5, 3, -0.5, 2.5), "mjj_bin_coarse", "mt_bin_coarse", "weight")
+        histo[133][x] = df2d.Histo2D((f"histo_133_{x}", ";log(M_{01}) bin index;vbs_rpt bin index", 2, -0.5, 1.5, 2, -0.5, 1.5), "m01_bin_coarse", "rpt_bin_coarse", "weight")
+       
         BinXF1 = 10
         minXF1 = 0
         maxXF1 = 1
@@ -936,9 +961,9 @@ def analysis(df,count,category,weight,year,PDType,isData,whichJob,nTheoryReplica
                 minXF1 = -0.5
                 maxXF1 =  35.5
             elif(makeDataCards == 16):
-                BinXF1 = 19
+                BinXF1 = 13
                 minXF1 = -0.5
-                maxXF1 =  18.5
+                maxXF1 =  12.5
             elif(makeDataCards == 17):
                 BinXF1 = 108
                 minXF1 = -0.5
@@ -964,25 +989,25 @@ def analysis(df,count,category,weight,year,PDType,isData,whichJob,nTheoryReplica
                 minXF1 = -0.5
                 maxXF1 = 53.5
             elif(makeDataCards == 24):
-                BinXF1 = 24
+                BinXF1 = 2
                 minXF1 = -0.5
-                maxXF1 = 23.5
+                maxXF1 = 1.5
             elif(makeDataCards == 25):
-                BinXF1 = 24
+                BinXF1 = 3
                 minXF1 = -0.5
-                maxXF1 = 23.5
+                maxXF1 = 2.5
             elif(makeDataCards == 26):
-                BinXF1 = 42
+                BinXF1 = 4
                 minXF1 = -0.5
-                maxXF1 = 41.5
+                maxXF1 = 3.5
             elif(makeDataCards == 27):
-                BinXF1 = 16
+                BinXF1 = 7
                 minXF1 = -0.5
-                maxXF1 = 15.5
+                maxXF1 = 6.5
             elif(makeDataCards == 28):
-                BinXF1 = 9
+                BinXF1 = 14
                 minXF1 = -0.5
-                maxXF1 = 8.5
+                maxXF1 = 13.5
             histo[110][x] = dfwwvbscat[x] .Histo1D(("histo_{0}_{1}".format(110,x), "histo_{0}_{1}".format(110,x),BinXF1,minXF1,maxXF1), "finalVar","weight")
             BinXF2 = 4
             minXF2 = -0.5

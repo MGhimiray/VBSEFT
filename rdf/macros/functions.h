@@ -1640,14 +1640,14 @@ float compute_jet_lepton_final_var(const float mjj, const float detajj, const fl
 
   else if(var >=30){
       float typeSelAux6 = -1;
-    if     (M01 < 500 ) typeSelAux6 = 0;
-    else if(M01 < 750 ) typeSelAux6 = 1;
-    else if(M01 < 1000) typeSelAux6 = 2;
-    else if(M01 < 1100) typeSelAux6 = 3;
-    else if(M01 < 1200) typeSelAux6 = 4;
-    else if(M01 < 1300) typeSelAux6 = 5;
-    else if(M01 < 1400) typeSelAux6 = 6;
-    else if(M01 < 1500) typeSelAux6 = 7;
+    if     (M01 < 5.0 ) typeSelAux6 = 0;
+    else if(M01 < 5.2)  typeSelAux6 = 1;
+    else if(M01 < 5.4)  typeSelAux6 = 2;
+    else if(M01 < 5.7)  typeSelAux6 = 3;
+    else if(M01 < 5.9)  typeSelAux6 = 4;
+    else if(M01 < 6.0)  typeSelAux6 = 5;
+    else if(M01 < 6.2)  typeSelAux6 = 6;
+    else if(M01 < 6.4)  typeSelAux6 = 7;
     else                typeSelAux6 = 8;
 
     float typeSelAux7 = -1;
@@ -1676,36 +1676,42 @@ float compute_jet_lepton_final_var(const float mjj, const float detajj, const fl
     else if(mjj < 1800) typeSelAux9 = 2;
     else                typeSelAux9 = 3;
 
+    float typeSelAuxM01full = -1;
+    if     (M01 < 5.0 ) typeSelAuxM01full = 0;
+    else if(M01 < 5.2)  typeSelAuxM01full = 1;
+    else if(M01 < 5.4)  typeSelAuxM01full = 2;
+    else if(M01 < 5.7)  typeSelAuxM01full = 3;
+    else if(M01 < 5.9)  typeSelAuxM01full = 4;
+    else                typeSelAuxM01full = 5;
+
+
+
     int typeSelAux10 = -1;
-    if     (Rpt < -2.2) typeSelAux10 = 0;
-    else if(Rpt < -2.0) typeSelAux10 = 1;
-    else if(Rpt < -1.8) typeSelAux10 = 2;
-    else if(Rpt < -1.6) typeSelAux10 = 3;
-    else if(Rpt < -1.4) typeSelAux10 = 4;
-    else if(Rpt < -1.2) typeSelAux10 = 5;
-    else if(Rpt < -1.0) typeSelAux10 = 6;
-    else if(Rpt < -0.8) typeSelAux10 = 7;
-    else if(Rpt < -0.6) typeSelAux10 = 8;
-    else if(Rpt < -0.4) typeSelAux10 = 9;
-    else if(Rpt < -0.2) typeSelAux10 = 10;
-    else if(Rpt <  0.0) typeSelAux10 = 11;
-    else if(Rpt <  0.2) typeSelAux10 = 12;
-    else if(Rpt <  0.4) typeSelAux10 = 13;
-    else if(Rpt <  0.6) typeSelAux10 = 14;
-    else if(Rpt <  0.8) typeSelAux10 = 15;
-    else if(Rpt <  1.0) typeSelAux10 = 16;
-    else if(Rpt <  2.2) typeSelAux10 = 17;
-    else                typeSelAux10 = 18;
+    if     (Rpt < -5.3) typeSelAux10 = 0;
+    else if(Rpt < -1.6) typeSelAux10 = 1;
+    else if(Rpt < -1.4) typeSelAux10 = 2;
+    else if(Rpt < -1.2) typeSelAux10 = 3;
+    else if(Rpt < -1.0) typeSelAux10 = 4;
+    else if(Rpt < -0.8) typeSelAux10 = 5;
+    else if(Rpt < -0.6) typeSelAux10 = 6;
+    else if(Rpt < -0.4) typeSelAux10 = 7;
+    else if(Rpt < -0.2) typeSelAux10 = 8;
+    else if(Rpt <  0.0) typeSelAux10 = 9;
+    else if(Rpt <  0.2) typeSelAux10 = 10;
+    else if(Rpt <  0.4) typeSelAux10 = 11;
+    else                typeSelAux10 = 12;
     
 
     int typeSelAuxRpt = -1;
-     if      (Rpt < -1.0) typeSelAuxRpt = 0;
-     else if (Rpt < 0.0) typeSelAuxRpt = 1;
-     else if (Rpt < 1.0) typeSelAuxRpt = 2;
-     else if (Rpt < 1.5) typeSelAuxRpt = 3;
-     else if (Rpt < 2.0) typeSelAuxRpt = 4;
-     else if (Rpt < 2.5) typeSelAuxRpt = 5;
+     if      (Rpt < -1.4) typeSelAuxRpt = 0;
+     else if (Rpt < -1.0) typeSelAuxRpt = 1;
+     else if (Rpt < -0.8) typeSelAuxRpt = 2;
+     else if (Rpt < 0.0)  typeSelAuxRpt = 3;
+     else if (Rpt < 0.4)  typeSelAuxRpt = 4;
+     else if (Rpt < 0.6)  typeSelAuxRpt = 5;
      else                 typeSelAuxRpt = 6;
+
+
 
 //    int typeSelAux11 = -1;
 //    if      (detajj < 2.78) typeSelAux11 = 0;   
@@ -1788,7 +1794,10 @@ float compute_jet_lepton_final_var(const float mjj, const float detajj, const fl
     else if (detajj < 8.0) typeSelAux14 = 4;
     else                   typeSelAux14 = 5;
 
-    //For WZ
+
+
+    /////////////////////// 
+    /////////////For WZ
 
     int typeSelAux15 = -1;
     if     (mjj < 1200 ) typeSelAux15 = 0;
@@ -1811,50 +1820,47 @@ float compute_jet_lepton_final_var(const float mjj, const float detajj, const fl
     else if(M01 < 1500) typeSelAux17 = 3;
     else                typeSelAux17 = 4;
 
+    // For Interference SSWW
     int typeSelAux18 = -1;
-    if     (M01 < 350 ) typeSelAux18 = 0;
-    else if(M01 < 650 ) typeSelAux18 = 1;
-    else if(M01 < 950 ) typeSelAux18 = 2;
-    else if(M01 < 1200) typeSelAux18 = 3;
-    else if(M01 < 1500) typeSelAux18 = 4;
-    else                typeSelAux18 = 5;
+    if     (M01 < 5.6 ) typeSelAux18 = 0;
+    else                typeSelAux18 = 1;
 
     int typeSelAux19 = -1;
     if     (MT < 500 ) typeSelAux19 = 0;
-    else if(MT < 750 ) typeSelAux19 = 1;
-    else if(MT < 1000) typeSelAux19 = 2;
-    else if(MT < 1200) typeSelAux19 = 3;
-    else if(MT < 1500) typeSelAux19 = 4;
-    else                typeSelAux19 = 5;
+    else if(MT < 750)  typeSelAux19 = 1;
+    else               typeSelAux19 = 2;
 
     int typeSelAux20 = -1;
-    if     (Rpt < -2.0) typeSelAux20 = 0;
-    else if(Rpt < 1.0) typeSelAux20 = 1;
-    else if(Rpt < 0.0) typeSelAux20 = 2;
-    else if(Rpt < 0.5) typeSelAux20 = 3;
-    else if(Rpt < 1.5) typeSelAux20 = 4;
-    else if(Rpt < 2.0) typeSelAux20 = 5;
-    else               typeSelAux20 = 6;
+    if     (Rpt < -0.6) typeSelAux20 = 0;
+    else                typeSelAux20 = 1;
+
+    int typeSelAux9mjj = 0;   
 
     int typeSelAuxM01 = -1;
-    if     (M01 < 650 ) typeSelAuxM01 = 0;
-    else if(M01 < 950 ) typeSelAuxM01 = 1;
-    else if(M01 < 1200) typeSelAuxM01 = 2;
-    else                typeSelAuxM01 = 3;
+    if     (M01 < 5 ) typeSelAuxM01 = 0;
+    else if(M01 < 5.2) typeSelAuxM01 = 1;
+    else if(M01 < 5.4) typeSelAuxM01 = 2;
+    else if(M01 < 5.7) typeSelAuxM01 = 3;
+    else if(M01 < 5.9) typeSelAuxM01 = 4;
+    else if(M01 < 6.0) typeSelAuxM01 = 5;
+    else                typeSelAuxM01 = 6;
 
-    int typeSelAuxM01new = -1;
-    if     (M01 < 750 ) typeSelAuxM01 = 0;
-    else if(M01 < 1000 )typeSelAuxM01 = 1;
-    else                typeSelAuxM01 = 2;
+    int typeSelAuxRptnew = -1;
+    if     (Rpt < -1.8) typeSelAuxRptnew = 0;
+    else if(Rpt < -1.6) typeSelAuxRptnew = 1;
+    else if(Rpt < -1.4) typeSelAuxRptnew = 2;
+    else if(Rpt < -1.2) typeSelAuxRptnew = 3;
+    else if(Rpt < -1.0) typeSelAuxRptnew = 4;
+    else if(Rpt < -0.8) typeSelAuxRptnew = 5;
+    else if(Rpt < -0.6) typeSelAuxRptnew = 6;
+    else if(Rpt < -0.4) typeSelAuxRptnew = 7;
+    else if(Rpt < -0.2) typeSelAuxRptnew = 8;
+    else if(Rpt <  0.0) typeSelAuxRptnew = 9;
+    else if(Rpt <  0.2) typeSelAuxRptnew = 10;
+    else if(Rpt <  0.4) typeSelAuxRptnew = 11;
+    else                typeSelAuxRptnew = 13;
 
-    int typeSelAuxmjjnew = -1;
-    if     (mjj <  900) typeSelAux9 = 0;
-    else if(mjj < 1500) typeSelAux9 = 1;
-    else                typeSelAux9 = 2;
-
-
-    
-
+    ///////////////////////////
 
 
   if(var == 30){ // VBS EFT M01
@@ -1869,8 +1875,8 @@ float compute_jet_lepton_final_var(const float mjj, const float detajj, const fl
   else if(var == 33){ // VBS EFT mT vs mjj
     return (float)(typeSelAux8+5*typeSelAux9);
   }
-  else if(var == 34){ // VBS EFT  M01 vs mjj
-    return (float)(typeSelAux6+9*typeSelAux9);
+  else if(var == 34){ // VBS EFT  mjj Vs M01
+    return (float)(typeSelAux9+6*typeSelAuxM01full);
   }
   else if(var == 35){ // VBS EFT M1T vs mjj
     return (float)(typeSelAux7+9*typeSelAux9);
@@ -1905,23 +1911,23 @@ float compute_jet_lepton_final_var(const float mjj, const float detajj, const fl
   else if(var == 45){ // VBS mjj WZ btagged
   return (float)(typeSelAux15);
   }
-  else if(var == 46){ // VBS int ssww M01 vs mjj 4*6
-  return (float)(typeSelAux18+6*typeSelAux9);
+  else if (var == 46) { // mjj * M01: 1 x 2 = 2 bins
+    return (float)(typeSelAux9mjj + typeSelAux18);
   }
-  else if(var == 47){ // VBS int ssww M01 vs MT 4*6
-  return (float)(typeSelAux19+6*typeSelAux9);
+  else if (var == 47) { // mjj * MT: 1 x 3 = 3 bins
+      return (float)(typeSelAux9mjj + typeSelAux19);
   }
-  else if(var == 48){ // VBS int ssww M01 vs Rpt 6*7
-  return (float)(typeSelAux20+7*typeSelAux18);
+  else if (var == 48) { // M01 * Rpt: 2 x 2 = 4 bins
+      return (float)(typeSelAux18 + 2 * typeSelAux20);
   }
   else if(var == 49){ // VBS M01 WZ btagged
   return 0.0; // fallback for var >= 30
   }
   else if(var == 50){ // VBS int ssww M01 vs mjj 4*4
-  return (float)(typeSelAuxM01+4*typeSelAux9);
+  return (float)(typeSelAuxM01);
   }
   else if(var == 51){ // VBS int ssww M01 vs mjj 3*3
-  return (float)(typeSelAuxM01new+3*typeSelAuxmjjnew);
+  return (float)(typeSelAuxRptnew);
   }
 }
 return 0.0; // fallback for all other var values

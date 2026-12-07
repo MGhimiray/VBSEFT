@@ -7,7 +7,7 @@ else
   BASE_DIRECTORY="/mnt/home/mghimiray/VBSStudies/Outputs_EFT/fakerrate/50GeV"
 fi
 
-for dir in 1027; do
+for dir in 1000; do
   for cutoff in 0000; do
   for file in ${BASE_DIRECTORY}/${dir}/${cutoff}/merge1/fillhisto_${whichVBS}_202*.root; do
     newfile=$(echo "$file" | sed "s/${whichVBS}_/${whichVBS}${dir}_/")

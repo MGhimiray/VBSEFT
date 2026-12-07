@@ -6,7 +6,7 @@ source /mnt/home/mghimiray/VBSStudies/cmsstyle/cmsstyle/scripts/setup_cmstyle
 dirs=(
 #    1000
 #    1008
-    1027
+    1000
 #    1013
 #    1014
 #    1016

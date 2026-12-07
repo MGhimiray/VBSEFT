@@ -2,7 +2,7 @@
 
 whichVBS="sswwAnalysis"
 
-for dir in 1027; do
+for dir in 1000; do
 
   for cutoff in 0000; do
 
